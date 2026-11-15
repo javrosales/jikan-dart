@@ -1,8 +1,13 @@
+## 3.0.1
+
+* Fix `type` field to nullable.
+* Add `getMangaAdapted` method to fetch manga adapted to anime.
+
 ## 3.0.0
 
 * **BREAKING**: Migrate to the new Tenrai API v1.
 * All models follow the Jikan schema, check the official docs [here](https://api.tenrai.org/documentation).
-* The endpoints /userupdates, /users and /watch along with manga/forum are not currently available.
+* The endpoints /userupdates, /users and /watch are not currently available.
 
 ## 2.3.0
 
@@ -37,7 +42,7 @@
 
 ## 1.6.1
 
-* Set `type` param to nullable.
+* Set `type` field to nullable.
 * Add `themes`, `demographics` and `explicitGenres` fields to models.
 * Updated `GenreList.anime` and `GenreList.manga` entries.
 
@@ -62,7 +67,7 @@
 
 ## 1.3.1
 
-* Set `synopsis` param to nullable (fix issue [#1](https://github.com/javrosales/jikan-dart/issues/1)).
+* Set `synopsis` field to nullable (fix issue [#1](https://github.com/javrosales/jikan-dart/issues/1)).
 
 ## 1.3.0
 
@@ -73,7 +78,7 @@
 
 ## 1.2.0
 
-* Set `scoredBy` param to nullable.
+* Set `scoredBy` field to nullable.
 * Fixed linter warnings.
 
 ## 1.1.0

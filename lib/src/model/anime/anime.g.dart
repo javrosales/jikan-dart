@@ -32,8 +32,6 @@ class _$AnimeSerializer implements StructuredSerializer<Anime> {
       serializers.serialize(object.titleSynonyms,
           specifiedType:
               const FullType(BuiltList, const [const FullType(String)])),
-      'type',
-      serializers.serialize(object.type, specifiedType: const FullType(String)),
       'source',
       serializers.serialize(object.source,
           specifiedType: const FullType(String)),
@@ -90,6 +88,13 @@ class _$AnimeSerializer implements StructuredSerializer<Anime> {
     if (value != null) {
       result
         ..add('title_japanese')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.type;
+    if (value != null) {
+      result
+        ..add('type')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
@@ -272,7 +277,7 @@ class _$AnimeSerializer implements StructuredSerializer<Anime> {
           break;
         case 'type':
           result.type = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+              specifiedType: const FullType(String)) as String?;
           break;
         case 'source':
           result.source = serializers.deserialize(value,
@@ -435,7 +440,7 @@ class _$Anime extends Anime {
   @override
   final BuiltList<String> titleSynonyms;
   @override
-  final String type;
+  final String? type;
   @override
   final String source;
   @override
@@ -507,7 +512,7 @@ class _$Anime extends Anime {
       this.titleEnglish,
       this.titleJapanese,
       required this.titleSynonyms,
-      required this.type,
+      this.type,
       required this.source,
       this.episodes,
       required this.status,
@@ -924,7 +929,7 @@ class AnimeBuilder implements Builder<Anime, AnimeBuilder> {
             titleEnglish: titleEnglish,
             titleJapanese: titleJapanese,
             titleSynonyms: titleSynonyms.build(),
-            type: BuiltValueNullFieldError.checkNotNull(type, r'Anime', 'type'),
+            type: type,
             source: BuiltValueNullFieldError.checkNotNull(
                 source, r'Anime', 'source'),
             episodes: episodes,

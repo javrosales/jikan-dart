@@ -163,7 +163,6 @@ class Jikan {
     return data.map((i) => Article.fromJson(i)).toList();
   }
 
-  @Deprecated('Not supported by the Tenrai API yet')
   Future<List<Forum>> getMangaForum(int id, {ForumType? type}) async {
     var url = '/manga/$id/forum';
     if (type != null) url += '?filter=${type.name}';
@@ -211,6 +210,17 @@ class Jikan {
 
     final List data = response['data'] ?? [];
     return data.map((i) => Review.fromJson(i)).toList();
+  }
+
+  Future<List<Manga>> getMangaAdapted(
+      {MangaType? type, TopFilter? filter, int page = 1}) async {
+    var url = '/manga/adapted?page=$page&limit=50';
+    if (type != null) url += '&type=${type.name}';
+    if (filter != null) url += '&filter=${filter.name}';
+    var response = await _getResponse(url);
+
+    final List data = response['data'] ?? [];
+    return data.map((i) => Manga.fromJson(i)).toList();
   }
 
   Future<Person> getPerson(int id) async {

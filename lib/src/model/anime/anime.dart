@@ -39,7 +39,7 @@ abstract class Anime implements Built<Anime, AnimeBuilder> {
   BuiltList<String> get titleSynonyms;
 
   @BuiltValueField(wireName: 'type')
-  String get type;
+  String? get type;
 
   @BuiltValueField(wireName: 'source')
   String get source;

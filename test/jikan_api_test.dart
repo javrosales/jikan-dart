@@ -92,10 +92,10 @@ void main() {
       expect(manga.first.title, isA<String>());
     });
 
-    // test('Manga forum', () async {
-    //   var manga = await jikan.getMangaForum(1);
-    //   expect(manga.first.title, isA<String>());
-    // });
+    test('Manga forum', () async {
+      var manga = await jikan.getMangaForum(1);
+      expect(manga.first.title, isA<String>());
+    });
 
     test('Manga pictures', () async {
       var manga = await jikan.getMangaPictures(1);
